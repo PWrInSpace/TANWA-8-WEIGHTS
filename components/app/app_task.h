@@ -7,5 +7,5 @@
 void app_task(void *arg);
 esp_err_t app_task_init(void);
 esp_err_t app_task_deinit(void);
-bool start_readc_task(ads1256_wrapper_t* w, uint8_t time);
+bool start_readc_task(ads1256_wrapper_t* w, uint16_t time);
 #endif //PWRINSPACE_APP_TASK_H

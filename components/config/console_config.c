@@ -286,7 +286,7 @@ int readc_task(int argc, char **argv) {
         return -1;
     }
     int device = atoi(argv[1]);
-    uint8_t time = atoi(argv[2]);
+    uint16_t time = atoi(argv[2]);
 
     ads1256_wrapper_t* w = board_get_ads1256(device);
     if (w == NULL)

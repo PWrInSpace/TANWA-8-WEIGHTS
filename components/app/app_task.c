@@ -38,7 +38,7 @@ esp_err_t app_task_deinit(void) {
 }
 
     
-bool start_readc_task(ads1256_wrapper_t* w, uint8_t time)
+bool start_readc_task(ads1256_wrapper_t* w, uint16_t time)
 {
     if (!ads1256_start_readc(w)) {
         ESP_LOGE("APP_TASK", "Failed to start readc task");
