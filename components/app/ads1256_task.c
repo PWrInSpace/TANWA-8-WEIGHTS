@@ -63,7 +63,6 @@ void ads1256_read_data_continuously(void*  pvParameters)
     free(args);
 
     uint8_t dummy_data[3] = {0x00, 0x00, 0x00};
-    int64_t start_time_us = esp_timer_get_time();
     buffer_readc_index = 0;
     buffer_readc_current = buffer_readc_A;
     current_mutex = readc_A_mutex;
@@ -88,7 +87,7 @@ void ads1256_read_data_continuously(void*  pvParameters)
         {
             ESP_LOGE("ADS1256", "Failed to read data from ADS1256");
         }
-        buffer_readc_current[buffer_readc_index].time = (uint32_t)((esp_timer_get_time() - start_time_us)/1000);
+        buffer_readc_current[buffer_readc_index].time = (uint32_t)(esp_timer_get_time() / 1000);
 
         buffer_readc_index++;
 

@@ -201,17 +201,17 @@ void save_weight_task(void *arg)
     ESP_LOGI(TAG, "Saving weight data to %s", file_path);
 
     save_header_as_text(file_path, "Weight Data\n");
-    int64_t timer_start = esp_timer_get_time();
-    int64_t timer_current;
     while (1)
     {
         ads1256_data_t data;
         if(ads1256_get_data_struct_copy(board_get_ads1256(1), &data))
-        {       
-            timer_current = esp_timer_get_time();     
-            save_weight_as_text(file_path, data.weight, (sizeof(data.weight) / sizeof(data.weight[0])), (uint32_t)((timer_current - timer_start)/1000));
-        } 
-        vTaskDelay(pdMS_TO_TICKS(1000));    
+        {
+            save_weight_as_text(file_path,
+                                data.weight,
+                                (sizeof(data.weight) / sizeof(data.weight[0])),
+                                (uint32_t)(esp_timer_get_time() / 1000));
+        }
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }  
 

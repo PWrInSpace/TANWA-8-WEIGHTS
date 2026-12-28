@@ -5,7 +5,7 @@
 
 #define TAG "TIMER"
 
-#define MS_TO_MICRO(x) x * 1000
+#define MS_TO_MICRO(x) (((uint64_t) (x)) * 1000)
 
 static struct {
     sys_timer_t* timers;
@@ -150,3 +150,4 @@ bool sys_timer_get_expiry_time(sys_timer_id_t id, uint64_t *expiry) {
 
     return true;
 }
+
